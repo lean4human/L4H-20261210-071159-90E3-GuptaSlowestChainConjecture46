@@ -31,8 +31,8 @@
         "locator": "§4, Conjecture 4.6, p. 16. The $\\nu$-chain condition is on p. 15, $D(m,n)$ is defined in Theorem 4.1 on p. 13, and the grid is defined in §2 on p. 2.",
         "path": "README.md",
         "prior_credit": "Chakshu Gupta identifies the antidiagonal chain and its score $D(m,n)$ and reports exhaustive enumeration through $5\\times4$ on p. 16. The same paragraph records that a general proof remains open.",
-        "revision": "0e28fe99575e5b2f26591840b286b600bf1838f7",
-        "sha256": "50601fdb84fb4b763da54a92e5ad22f033ff6ef4b47feb54c0c8937f81c771f5"
+        "revision": "bb7a1ba14e9a99e7490676c52281b69efdec18fe",
+        "sha256": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083"
       },
       "state": "preparing",
       "target_digest": "f22d6c31bf55fac3b7e64378cd13355e1985dfbfd54fbc5106cea2136f48eff9"
