@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimensions may coincide and the shorter side may have length one. A singleton is connected and its only possible summands are zero.",
+      "clause": "grid-and-dimensions",
+      "conclusion": "The ordered size guards govern witness membership, witness score equality, and the bound for all chains in the same rectangle.",
+      "definitions": "A grid cell (i,j) in the source corresponds to (i−1,j−1) in Fin m × Fin n. The Cartesian product of the path graphs changes one coordinate by one along an edge.",
+      "dependencies": "The finite coordinate types provide the rectangular vertex set. The product path graph in Target.lean line 14 provides the adjacency from section 2.",
+      "hypotheses": "The two guards 0 < n and n ≤ m jointly give m ≥ n ≥ 1, the orientation obtained by grid symmetry on page 15.",
+      "nonvacuity": "Every admitted pair has at least one grid vertex. The antidiagonal and constant endpoint chains are available in all these grids.",
+      "quantifiers": "The outer binders range over every pair of natural dimensions satisfying the ordered positivity condition.",
+      "scope_and_credit": "The grid comes from Gupta’s section 2, page 2. The ordered orientation comes from the end of page 15 and Conjecture 4.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ideal has empty closed neighbourhood. The whole grid has full closed neighbourhood, including when the grid has one cell.",
+      "clause": "ideal-and-closed-neighbourhood",
+      "conclusion": "With the one-based shift, both the ideal predicate and the closed-neighbourhood cardinality used by the profile agree with the source.",
+      "definitions": "The coordinate implications give the product-order ideal in lines 7–8. The univ filter in line 14 implements the union of A and its grid neighbours.",
+      "dependencies": "The shift by one is order-preserving on each coordinate. Path graph product adjacency covers horizontal and vertical edges with the graph boundary enforced by Fin.",
+      "hypotheses": "Both coordinates of v must weakly decrease from u for downward closure. The neighbourhood test accepts membership in A or a single graph edge from a member.",
+      "nonvacuity": "The empty and full sets are ideals, and prefixes of lexicographic grid order remain ideals at every intermediate cardinality.",
+      "quantifiers": "For every member u of A, every grid vertex v below it in both coordinates lies in A. For each vertex tested for N[A], the neighbour condition is existential over u in A.",
+      "scope_and_credit": "The closed-neighbourhood definition is on page 15 and the order ideals occur in the last paragraph of that page. All ideals of a given size are eligible.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 0 and s = mn the only ideals are empty and full, giving profile values 0 and mn. Connectedness gives strict growth at interior sizes.",
+      "clause": "least-neighbourhood-size",
+      "conclusion": "The profile used in the successor inequality is the minimum of the actual candidate sizes. It depends on the same m and n as the chain.",
+      "definitions": "The set comprehension collects closed-neighbourhood cardinalities and its natural-number infimum is the least of the candidates.",
+      "dependencies": "The profile depends on the order-ideal test, the closed-neighbourhood filter and the existence of a least element in a nonempty subset of the naturals.",
+      "hypotheses": "The displayed domain is 0 ≤ s ≤ mn. The Lean use in the chain test has s = c ℓ, whose natural type and count bound give this domain.",
+      "nonvacuity": "Take the first s vertices in lexicographic order of the two coordinates. Every strictly smaller vertex in the product order precedes the vertex it lies below.",
+      "quantifiers": "For each admissible s, the set of candidate natural t consists exactly of the cardinalities witnessed by some grid ideal with exactly s vertices.",
+      "scope_and_credit": "Gupta defines the least closed-neighbourhood size at the foot of page 15. The page 16 claim that every simplicial prefix minimizes this profile is a separate candidate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant zero and constant full functions are valid chains. A jump directly from zero to full is also valid and has every score summand zero.",
+      "clause": "abstract-chain",
+      "conclusion": "The inequality ν(cℓ) ≤ cℓ₊₁ implements the same direction and permits jumps beyond the minimum growth at any level.",
+      "definitions": "Natural values encode precisely the nonnegative integer counts. The successor index is ℓ + 1 and the profile is applied to the preceding count.",
+      "dependencies": "The count bound supplies a valid size for the profile at every level. The per-level monotonicity follows from ν(s) ≥ s and the successor condition.",
+      "hypotheses": "Only the pointwise count range and the weak successor lower bound are chain hypotheses. Each growth test shares the fixed rectangle.",
+      "nonvacuity": "The profile always satisfies ν(s) ≥ s in the active range since the closed neighbourhood contains each ideal. A one-level interior count can be followed by full size.",
+      "quantifiers": "The sequence is a total function on the integers, and both its count condition and its successor condition are quantified over every integer level.",
+      "scope_and_credit": "Page 15 introduces this condition through sublevels, and Gupta’s Conjecture 4.6 quantifies over all size sequences satisfying it, including abstract sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-cell grid K = 2 gives cost zero. When several integer centres minimize the cost, the infimum still records their common value.",
+      "clause": "dispersion-bound",
+      "conclusion": "The least value of the resulting natural cost range is exactly the median dispersion D(m,n) defined by Theorem 4.1.",
+      "definitions": "The coordinate shift in lines 30–32 turns both zero-based indices into one-based indices. Integer natAbs gives the natural value of the absolute difference.",
+      "dependencies": "This expression uses the coordinate-sum function and the finite product type. Summing over that product contributes the same terms as the two nested sums.",
+      "hypotheses": "The same positive dimensions govern the two index sets, and K ranges over the integers without a fixed centre.",
+      "nonvacuity": "The range contains the candidate cost at K = 0. A nonempty set of natural costs has an attained minimum.",
+      "quantifiers": "The range is indexed by every integer K, and the finite sum for each K counts every grid cell once.",
+      "scope_and_credit": "The cost formula and its role as a diameter lower bound come from Gupta’s Theorem 4.1 on page 13. The frozen target uses the cost itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint counts 0 and mn give zero summands. For the antidiagonal chain, counts are 0 for ℓ < 2 and mn for ℓ ≥ m+n, so all nonzero score summands lie in [2,m+n). Intervals with hi ≤ lo give zero scores.",
+      "clause": "finite-interval-score",
+      "conclusion": "The revised Chinese assumptions and the English assumptions both identify a finite set of nonzero score summands. One finite interval contains the entire support, and every interval sum is bounded by the full sum by nonnegativity.",
+      "definitions": "Each term is the smaller of the count and its complement in the mn cells. Natural subtraction is exact here because the count is bounded by mn.",
+      "dependencies": "The finite-support argument uses connectedness, inclusion A ⊆ N[A], and the nonempty minimum defining ν. The finite sum uses the bounded natural count.",
+      "hypotheses": "The profile satisfies ν(s) ≥ s, with strict inequality for 0 < s < mn by connectedness. The chain condition makes the counts nondecreasing and permits each interior value at most once.",
+      "nonvacuity": "There are at most mn−1 levels with positive summands. For nonempty support, use its least level and one more than its greatest level to capture it.",
+      "quantifiers": "The score is defined for each integer pair lo, hi and sums over all integer levels in the half-open interval [lo,hi). The target tests every such pair.",
+      "scope_and_credit": "The score is the level-crossing sum on page 15 and in Conjecture 4.6. Finite intervals are the Lean representation of its bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Counts vanish below level 2 and equal mn from level m+n onward, so the omitted terms have score zero. At the first jump N[∅] is empty and inclusion suffices.",
+      "clause": "antidiagonal-witness",
+      "conclusion": "The first conjunct gives chain membership and the second gives equality with D(m,n) by the level-crossing identity for the multiset of antidiagonal heights.",
+      "definitions": "The filter in lines 35–37 retains precisely cells with one-based coordinate sum at most ℓ. The target scores the chain on the integer interval [2,m+n).",
+      "dependencies": "Witness membership uses only neighbourhood inclusion and the definition of the minimum. Witness equality uses the level-crossing identity cited after Theorem 4.1.",
+      "hypotheses": "The coordinate sum is monotone in both coordinates and changes by one on grid edges. Therefore the sublevel sets are ideals and their closed neighbourhoods lie in the next sublevel.",
+      "nonvacuity": "The concrete filtered grid defines the witness even at the first and last levels. A singleton grid gives an empty score interval and D(1,1) = 0.",
+      "quantifiers": "Each admitted grid has the specified witness, defined at every integer level as the cardinality of the sublevel set of i+j.",
+      "scope_and_credit": "The top of page 16 credits Gupta with the witness and its score, and Conjecture 4.6 asks whether this witness is optimal among all abstract chains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound includes the one-cell case, where all scores are zero, and intervals that contain no levels, where the sum is zero.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The score has direction ≤ D(m,n). In combination with the explicit witness and its equality, this asserts maximum value D(m,n).",
+      "definitions": "The left side is the level-crossing score and the right side is the antidiagonal integer-centre dispersion. Both use the fixed rectangle.",
+      "dependencies": "The equivalence between all finite-interval bounds and the full bound follows from the nonnegative finitely supported scores ensured by the chain condition.",
+      "hypotheses": "The chain hypothesis supplies count bounds and the minimum-neighbourhood growth condition. It allows chains regardless of realizability as sublevel counts of a function.",
+      "nonvacuity": "The antidiagonal gives an eligible witness in each dimension. The finite interval containing the score support recovers the full objective.",
+      "quantifiers": "After the dimension guards, the Lean bound ranges over every integer-indexed natural count function satisfying the chain predicate and every pair of integer interval endpoints.",
+      "scope_and_credit": "Gupta’s page 16 conjecture concerns all abstract chains. His enumeration through 5 × 4 covers finitely many dimensions and the general bound remains open. The TrureTuring result pinned at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves equation (4) for integer 1-Lipschitz grid functions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29ef923174c6cd90953d155060608cb6943eccc0bf1894c2219de14a1928fdbb",
+  "repository": "lean4human/L4H-20261210-071159-90E3-GuptaSlowestChainConjecture46",
+  "reviewer_operation": "site-review-XhPSGssZYmniQnK1nBYwq1MkWLenYUriuB5uEnnb4mg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README at revision 3 supplies the English statement and assumptions on lines 5–27 and the Chinese statement and assumptions on lines 41–59. Target.lean lines 7–53 encode the positive ordered grid, the order ideals and closed neighbourhoods, the size-profile minimum, the abstract chain, the level-crossing score, D(m,n), the attaining antidiagonal and the universal upper bound. The revised Chinese assumptions identify the finitely many nonzero score summands. The antidiagonal count is mn at each level ℓ ≥ m+n, so its score summands there vanish. These clauses express Gupta’s Conjecture 4.6, whose general upper bound remains open.",
+  "source_digest": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083",
+  "target_id": "proposition"
+}

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge n\\ge 1$ be integers. The grid $G_{m,n}$ consists of cells $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, with edges between horizontal and vertical neighbours.",
+      "id": "grid-and-dimensions",
+      "lean_fragment": "∀ (m n : ℕ), 0 < n → n ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An order ideal is a set of cells containing $(i',j')$ whenever it contains $(i,j)$ with $i'\\le i$ and $j'\\le j$. For an order ideal $A$, let $N[A]$ consist of $A$ and all cells adjacent to a cell of $A$.",
+      "id": "ideal-and-closed-neighbourhood",
+      "lean_fragment": "def guptaSlowestChainIsOrderIdeal {m n : ℕ} (A : Finset (Fin m × Fin n)) : Prop :=\n  ∀ u ∈ A, ∀ v : Fin m × Fin n, v.1 ≤ u.1 → v.2 ≤ u.2 → v ∈ A\n\n/-- The set itself together with its horizontal and vertical neighbours. -/\nnoncomputable def guptaSlowestChainClosedNeighborhood {m n : ℕ} (A : Finset (Fin m × Fin n)) :\n    Finset (Fin m × Fin n) := by\n  classical\n  exact Finset.univ.filter (fun v => v ∈ A ∨ ∃ u ∈ A, (pathGraph m □ pathGraph n).Adj u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $0\\le s\\le mn$, define\n$$\n\\nu(s)=\\min\\{|N[A]|: A\\text{ is an order ideal in }G_{m,n},\\ |A|=s\\}.\n$$",
+      "id": "least-neighbourhood-size",
+      "lean_fragment": "noncomputable def guptaSlowestChainNu (m n s : ℕ) : ℕ :=\n  sInf {t : ℕ | ∃ A : Finset (Fin m × Fin n),\n    guptaSlowestChainIsOrderIdeal A ∧ A.card = s ∧\n      (guptaSlowestChainClosedNeighborhood A).card = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\nu$-chain is a sequence of integers $c=(c_\\ell)_{\\ell\\in\\mathbb Z}$ with $0\\le c_\\ell\\le mn$ and $c_{\\ell+1}\\ge\\nu(c_\\ell)$ for every $\\ell\\in\\mathbb Z$.",
+      "id": "abstract-chain",
+      "lean_fragment": "def guptaSlowestChainIsNuChain (m n : ℕ) (c : ℤ → ℕ) : Prop :=\n  (∀ ℓ : ℤ, c ℓ ≤ m * n) ∧ (∀ ℓ : ℤ, guptaSlowestChainNu m n (c ℓ) ≤ c (ℓ + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^{m}\\sum_{j=1}^{n}|i+j-K|.",
+      "id": "dispersion-bound",
+      "lean_fragment": "noncomputable def guptaSlowestChainDispersionBound (m n : ℕ) : ℕ :=\n  sInf (Set.range fun K : ℤ =>\n    ∑ v : Fin m × Fin n, (guptaSlowestChainAntidiagonalHeight v - K).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "量词遍历满足计数和增长条件的所有抽象序列。网格连通，因此当 $0<s<mn$ 时有 $\\nu(s)>s$，每条链的得分和式只有有限个非零加数。Lean 目标对整数层的每个有限区间施加上界，这与对总和施加上界等价。反对角链的得分在区间 $2\\le\\ell<m+n$ 上求和即可，该区间包含该和式的所有非零加数。",
+      "id": "finite-interval-score",
+      "lean_fragment": "noncomputable def guptaSlowestChainScore (m n : ℕ) (c : ℤ → ℕ) (lo hi : ℤ) : ℕ :=\n  ∑ ℓ ∈ Finset.Ico lo hi, min (c ℓ) (m * n - c ℓ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The antidiagonal counts $c_\\ell=\\#\\{(i,j)\\in G_{m,n}: i+j\\le\\ell\\}$ form a $\\nu$-chain and attain equality.",
+      "id": "antidiagonal-witness",
+      "lean_fragment": "guptaSlowestChainIsNuChain m n (guptaSlowestChainAntidiagonalCounts m n) ∧\n    guptaSlowestChainScore m n (guptaSlowestChainAntidiagonalCounts m n)\n        2 ((m : ℤ) + (n : ℤ)) = guptaSlowestChainDispersionBound m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gupta conjectures that every $\\nu$-chain satisfies\n$$\n\\sum_{\\ell\\in\\mathbb Z}\\min\\{c_\\ell,mn-c_\\ell\\}\\le D(m,n).\n$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ (c : ℤ → ℕ), guptaSlowestChainIsNuChain m n c →\n      ∀ lo hi : ℤ, guptaSlowestChainScore m n c lo hi ≤ guptaSlowestChainDispersionBound m n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb7a1ba14e9a99e7490676c52281b69efdec18fe",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the least closed-neighbourhood size of a grid order ideal, the abstract integer-indexed chain condition, the antidiagonal witness and the sharp upper bound over all such chains.",
+      "credit": "Chakshu Gupta states the conjecture on page 16 of arXiv:2606.22614v2, identifies the antidiagonal witness and reports exhaustive enumeration through 5 by 4. The general upper bound for abstract chains remains open. The fixed TrureTuring declaration proves the grid-function inequality (4).",
+      "motivation": "In section 4 Gupta reduces an upper bound for the diameter of the rectangular Miura-ori flip graph to a dispersion inequality for integer 1-Lipschitz grid functions. Bounds on all abstract chains would imply that inequality.",
+      "statement": "Let $m\\ge n\\ge 1$ be integers. The grid $G_{m,n}$ consists of cells $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, with edges between horizontal and vertical neighbours. An order ideal is a set of cells containing $(i',j')$ whenever it contains $(i,j)$ with $i'\\le i$ and $j'\\le j$. For an order ideal $A$, let $N[A]$ consist of $A$ and all cells adjacent to a cell of $A$. For each integer $0\\le s\\le mn$, define\n$$\n\\nu(s)=\\min\\{|N[A]|: A\\text{ is an order ideal in }G_{m,n},\\ |A|=s\\}.\n$$\n\nA $\\nu$-chain is a sequence of integers $c=(c_\\ell)_{\\ell\\in\\mathbb Z}$ with $0\\le c_\\ell\\le mn$ and $c_{\\ell+1}\\ge\\nu(c_\\ell)$ for every $\\ell\\in\\mathbb Z$. Define\n$$\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^{m}\\sum_{j=1}^{n}|i+j-K|.\n$$\n\nGupta conjectures that every $\\nu$-chain satisfies\n$$\n\\sum_{\\ell\\in\\mathbb Z}\\min\\{c_\\ell,mn-c_\\ell\\}\\le D(m,n).\n$$\nThe antidiagonal counts $c_\\ell=\\#\\{(i,j)\\in G_{m,n}: i+j\\le\\ell\\}$ form a $\\nu$-chain and attain equality.",
+      "title": "Gupta’s Slowest-Chain Conjecture (4.6)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述定义网格序理想的最小闭邻域基数以及整数层下标的抽象链，要求反对角计数构成一条链且得分达到给定值，并对所有此类链施加同一上界。",
+      "credit": "Chakshu Gupta 在 arXiv:2606.22614v2 第 16 页提出猜想，指出反对角见证并报告穷举至 5×4。抽象链的一般上界仍是开放问题。固定的 TrureTuring 声明证明同篇关于网格函数的式 (4)。",
+      "motivation": "Gupta 在第 4 节把矩形 Miura-ori 翻转图的直径上界归约到网格上整数值 1-Lipschitz 函数的离差不等式。对所有抽象链的上界可推出该不等式。",
+      "statement": "设 $m\\ge n\\ge 1$ 为整数。网格 $G_{m,n}$ 由满足 $1\\le i\\le m$、$1\\le j\\le n$ 的格点 $(i,j)$ 组成，水平或竖直相邻的格点之间连边。若格点集包含 $(i,j)$ 时也包含每个满足 $i'\\le i$、$j'\\le j$ 的格点 $(i',j')$，就称它为序理想。对序理想 $A$，令 $N[A]$ 为 $A$ 与所有和 $A$ 中某格点相邻的格点的并集。对每个满足 $0\\le s\\le mn$ 的整数 $s$，定义\n$$\n\\nu(s)=\\min\\{|N[A]|: A\\text{ 是 }G_{m,n}\\text{ 中的序理想},\\ |A|=s\\}.\n$$\n\n$\\nu$-链是整数序列 $c=(c_\\ell)_{\\ell\\in\\mathbb Z}$，对每个 $\\ell\\in\\mathbb Z$ 满足 $0\\le c_\\ell\\le mn$ 和 $c_{\\ell+1}\\ge\\nu(c_\\ell)$。定义\n$$\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^{m}\\sum_{j=1}^{n}|i+j-K|.\n$$\n\nGupta 猜想每条 $\\nu$-链都满足\n$$\n\\sum_{\\ell\\in\\mathbb Z}\\min\\{c_\\ell,mn-c_\\ell\\}\\le D(m,n).\n$$\n反对角计数 $c_\\ell=\\#\\{(i,j)\\in G_{m,n}: i+j\\le\\ell\\}$ 构成一条 $\\nu$-链，并达到等号。",
+      "title": "Gupta 的最慢链猜想（4.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071159-90E3-GuptaSlowestChainConjecture46",
+  "review_scope": {
+    "boundary_cases": "The empty and full ideals give profile values zero and mn, and these counts give zero score summands. The antidiagonal count is zero below level 2 and equals mn at and above m+n. Its score interval is empty in the singleton grid.",
+    "correspondence": {
+      "conclusion": "The declared antidiagonal counts are an eligible chain and their score equals D(m,n). The score of each eligible chain is at most D(m,n).",
+      "correspondence": "Fin m × Fin n represents the one-based grid by shifting both coordinates by one. The universal bound on finite intervals bounds the full sum because the score summands are nonnegative and have finite support. All antidiagonal score summands outside the half-open interval from 2 to m+n are zero.",
+      "definitions": "Section 2 page 2 gives the grid. Page 15 gives the closed neighbourhood, the order-ideal minimum and the chain condition. Theorem 4.1 and its proof define the integer-centre value D(m,n) and give the level-crossing identity.",
+      "hypotheses": "Dimensions satisfy m ≥ n ≥ 1. A chain consists of counts at all integer levels, bounded between zero and the grid size, with successor count at least the minimum closed-neighbourhood size at the preceding count.",
+      "reviewer": "site-review-XhPSGssZYmniQnK1nBYwq1MkWLenYUriuB5uEnnb4mg",
+      "scope": "The target covers Conjecture 4.6 for every abstract chain. Equation (4) concerns integer 1-Lipschitz grid functions. Simplicial-prefix optimality at each size and the median-centred band inequality have their own statements on page 16.",
+      "source_statement": "ArXiv:2606.22614v2, section 4, Conjecture 4.6, page 16. In every positive rectangle with m ≥ n, the antidiagonal maximizes the level-crossing score over all abstract chains, with value D(m,n)."
+    },
+    "dependencies": "The mathematical correspondence uses the product grid order and adjacency, a least element of a nonempty set of natural numbers, connectedness, and the level-crossing identity given by Gupta. The fixed solution of equation (4) has a different domain.",
+    "domains": "Dimensions and counts are natural numbers, while levels and median centres are integers. The guards enforce m ≥ n ≥ 1, and the pointwise bound ensures that every count is an admissible ideal size.",
+    "nonvacuity": "Lexicographic prefixes give ideals of every allowed size. Every positive rectangle has the antidiagonal chain, and the candidate range of integer-centred costs contains the cost at K = 0.",
+    "preparer": "site-publication-bb7a1ba14e9a99e7490676c52281b69efdec18fe",
+    "reviewer": "site-review-XhPSGssZYmniQnK1nBYwq1MkWLenYUriuB5uEnnb4mg",
+    "source_sha256": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083",
+    "target_digest": "f22d6c31bf55fac3b7e64378cd13355e1985dfbfd54fbc5106cea2136f48eff9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chakshu Gupta"
+    ],
+    "locator": "§4, Conjecture 4.6, p. 16. The $\\nu$-chain condition is on p. 15, $D(m,n)$ is defined in Theorem 4.1 on p. 13, and the grid is defined in §2 on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Chakshu Gupta identifies the antidiagonal chain and its score $D(m,n)$ and reports exhaustive enumeration through $5\\times4$ on p. 16. The same paragraph records that a general proof remains open.",
+    "revision": "bb7a1ba14e9a99e7490676c52281b69efdec18fe",
+    "sha256": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083"
+  },
+  "source_digest": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083",
+  "sources": {
+    "README.md": {
+      "sha256": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped BigOperators\n\n/-- A downward-closed subset of the grid in the coordinate order. -/\ndef guptaSlowestChainIsOrderIdeal {m n : ℕ} (A : Finset (Fin m × Fin n)) : Prop :=\n  ∀ u ∈ A, ∀ v : Fin m × Fin n, v.1 ≤ u.1 → v.2 ≤ u.2 → v ∈ A\n\n/-- The set itself together with its horizontal and vertical neighbours. -/\nnoncomputable def guptaSlowestChainClosedNeighborhood {m n : ℕ} (A : Finset (Fin m × Fin n)) :\n    Finset (Fin m × Fin n) := by\n  classical\n  exact Finset.univ.filter (fun v => v ∈ A ∨ ∃ u ∈ A, (pathGraph m □ pathGraph n).Adj u v)\n\n/-- The least closed-neighbourhood size of an order ideal of size `s`. -/\nnoncomputable def guptaSlowestChainNu (m n s : ℕ) : ℕ :=\n  sInf {t : ℕ | ∃ A : Finset (Fin m × Fin n),\n    guptaSlowestChainIsOrderIdeal A ∧ A.card = s ∧\n      (guptaSlowestChainClosedNeighborhood A).card = t}\n\n/-- The size and growth conditions on an abstract chain of level counts. -/\ndef guptaSlowestChainIsNuChain (m n : ℕ) (c : ℤ → ℕ) : Prop :=\n  (∀ ℓ : ℤ, c ℓ ≤ m * n) ∧ (∀ ℓ : ℤ, guptaSlowestChainNu m n (c ℓ) ≤ c (ℓ + 1))\n\n/-- The level-crossing sum on the half-open interval of levels `[lo, hi)`. -/\nnoncomputable def guptaSlowestChainScore (m n : ℕ) (c : ℤ → ℕ) (lo hi : ℤ) : ℕ :=\n  ∑ ℓ ∈ Finset.Ico lo hi, min (c ℓ) (m * n - c ℓ)\n\n/-- The coordinate sum in the paper's one-based indexing. -/\ndef guptaSlowestChainAntidiagonalHeight {m n : ℕ} (v : Fin m × Fin n) : ℤ :=\n  ((v.1.val : ℤ) + 1) + ((v.2.val : ℤ) + 1)\n\n/-- The sublevel counts of the coordinate sum. -/\nnoncomputable def guptaSlowestChainAntidiagonalCounts (m n : ℕ) (ℓ : ℤ) : ℕ :=\n  ((Finset.univ : Finset (Fin m × Fin n)).filter\n    (fun v => guptaSlowestChainAntidiagonalHeight v ≤ ℓ)).card\n\n/-- The antidiagonal median dispersion from Theorem 4.1. -/\nnoncomputable def guptaSlowestChainDispersionBound (m n : ℕ) : ℕ :=\n  sInf (Set.range fun K : ℤ =>\n    ∑ v : Fin m × Fin n, (guptaSlowestChainAntidiagonalHeight v - K).natAbs)\n\n/-- Conjecture 4.6. The antidiagonal attains the maximum over abstract chains.\nIts summands vanish outside `[2, m + n)`. Testing every finite interval gives\nthe upper bound for the whole sum because the summands are nonnegative. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 0 < n → n ≤ m →\n    guptaSlowestChainIsNuChain m n (guptaSlowestChainAntidiagonalCounts m n) ∧\n    guptaSlowestChainScore m n (guptaSlowestChainAntidiagonalCounts m n)\n        2 ((m : ℤ) + (n : ℤ)) = guptaSlowestChainDispersionBound m n ∧\n    ∀ (c : ℤ → ℕ), guptaSlowestChainIsNuChain m n c →\n      ∀ lo hi : ℤ, guptaSlowestChainScore m n c lo hi ≤ guptaSlowestChainDispersionBound m n\n",
+    "state": "preparing",
+    "target_digest": "f22d6c31bf55fac3b7e64378cd13355e1985dfbfd54fbc5106cea2136f48eff9"
+  },
+  "target_id": "proposition"
+}
