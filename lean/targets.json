@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071159-90E3-GuptaSlowestChainConjecture46",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge n\\ge 1$ be integers. The grid $G_{m,n}$ consists of cells $(i,j)$ with $1\\le i\\le m$ and $1\\le j\\le n$, with edges between horizontal and vertical neighbours. An order ideal is a set of cells containing $(i',j')$ whenever it contains $(i,j)$ with $i'\\le i$ and $j'\\le j$. For an order ideal $A$, let $N[A]$ consist of $A$ and all cells adjacent to a cell of $A$. For each integer $0\\le s\\le mn$, define\n$$\n\\nu(s)=\\min\\{|N[A]|: A\\text{ is an order ideal in }G_{m,n},\\ |A|=s\\}.\n$$\n\nA $\\nu$-chain is a sequence of integers $c=(c_\\ell)_{\\ell\\in\\mathbb Z}$ with $0\\le c_\\ell\\le mn$ and $c_{\\ell+1}\\ge\\nu(c_\\ell)$ for every $\\ell\\in\\mathbb Z$. Define\n$$\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^{m}\\sum_{j=1}^{n}|i+j-K|.\n$$\n\nGupta conjectures that every $\\nu$-chain satisfies\n$$\n\\sum_{\\ell\\in\\mathbb Z}\\min\\{c_\\ell,mn-c_\\ell\\}\\le D(m,n).\n$$\nThe antidiagonal counts $c_\\ell=\\#\\{(i,j)\\in G_{m,n}: i+j\\le\\ell\\}$ form a $\\nu$-chain and attain equality.",
+          "title": "Gupta’s Slowest-Chain Conjecture (4.6)",
+          "value": "The conjecture bounds a level-crossing sum using the minimum closed-neighbourhood sizes of grid order ideals. In §4 Gupta uses such a bound to derive the dispersion inequality (4) for integer $1$-Lipschitz functions on the grid."
+        },
+        "zh": {
+          "statement": "设 $m\\ge n\\ge 1$ 为整数。网格 $G_{m,n}$ 由满足 $1\\le i\\le m$、$1\\le j\\le n$ 的格点 $(i,j)$ 组成，水平或竖直相邻的格点之间连边。若格点集包含 $(i,j)$ 时也包含每个满足 $i'\\le i$、$j'\\le j$ 的格点 $(i',j')$，就称它为序理想。对序理想 $A$，令 $N[A]$ 为 $A$ 与所有和 $A$ 中某格点相邻的格点的并集。对每个满足 $0\\le s\\le mn$ 的整数 $s$，定义\n$$\n\\nu(s)=\\min\\{|N[A]|: A\\text{ 是 }G_{m,n}\\text{ 中的序理想},\\ |A|=s\\}.\n$$\n\n$\\nu$-链是整数序列 $c=(c_\\ell)_{\\ell\\in\\mathbb Z}$，对每个 $\\ell\\in\\mathbb Z$ 满足 $0\\le c_\\ell\\le mn$ 和 $c_{\\ell+1}\\ge\\nu(c_\\ell)$。定义\n$$\nD(m,n)=\\min_{K\\in\\mathbb Z}\\sum_{i=1}^{m}\\sum_{j=1}^{n}|i+j-K|.\n$$\n\nGupta 猜想每条 $\\nu$-链都满足\n$$\n\\sum_{\\ell\\in\\mathbb Z}\\min\\{c_\\ell,mn-c_\\ell\\}\\le D(m,n).\n$$\n反对角计数 $c_\\ell=\\#\\{(i,j)\\in G_{m,n}: i+j\\le\\ell\\}$ 构成一条 $\\nu$-链，并达到等号。",
+          "title": "Gupta 的最慢链猜想（4.6）",
+          "value": "该猜想用网格序理想的最小闭邻域大小来控制逐层求和。Gupta 在第 4 节说明，网格上整数值 $1$-Lipschitz 函数的离差不等式 (4) 可由此上界推出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chakshu Gupta"
+        ],
+        "locator": "§4, Conjecture 4.6, p. 16. The $\\nu$-chain condition is on p. 15, $D(m,n)$ is defined in Theorem 4.1 on p. 13, and the grid is defined in §2 on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Chakshu Gupta identifies the antidiagonal chain and its score $D(m,n)$ and reports exhaustive enumeration through $5\\times4$ on p. 16. The same paragraph records that a general proof remains open.",
+        "revision": "0e28fe99575e5b2f26591840b286b600bf1838f7",
+        "sha256": "50601fdb84fb4b763da54a92e5ad22f033ff6ef4b47feb54c0c8937f81c771f5"
+      },
+      "state": "preparing",
+      "target_digest": "f22d6c31bf55fac3b7e64378cd13355e1985dfbfd54fbc5106cea2136f48eff9"
+    }
+  }
 }
