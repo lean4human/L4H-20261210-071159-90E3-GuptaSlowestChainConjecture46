@@ -24,6 +24,30 @@
           "value": "该猜想用网格序理想的最小闭邻域大小来控制逐层求和。Gupta 在第 4 节说明，网格上整数值 $1$-Lipschitz 函数的离差不等式 (4) 可由此上界推出。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty and full ideals give profile values zero and mn, and these counts give zero score summands. The antidiagonal count is zero below level 2 and equals mn at and above m+n. Its score interval is empty in the singleton grid.",
+        "correspondence": {
+          "conclusion": "The declared antidiagonal counts are an eligible chain and their score equals D(m,n). The score of each eligible chain is at most D(m,n).",
+          "correspondence": "Fin m × Fin n represents the one-based grid by shifting both coordinates by one. The universal bound on finite intervals bounds the full sum because the score summands are nonnegative and have finite support. All antidiagonal score summands outside the half-open interval from 2 to m+n are zero.",
+          "definitions": "Section 2 page 2 gives the grid. Page 15 gives the closed neighbourhood, the order-ideal minimum and the chain condition. Theorem 4.1 and its proof define the integer-centre value D(m,n) and give the level-crossing identity.",
+          "hypotheses": "Dimensions satisfy m ≥ n ≥ 1. A chain consists of counts at all integer levels, bounded between zero and the grid size, with successor count at least the minimum closed-neighbourhood size at the preceding count.",
+          "reviewer": "site-review-XhPSGssZYmniQnK1nBYwq1MkWLenYUriuB5uEnnb4mg",
+          "scope": "The target covers Conjecture 4.6 for every abstract chain. Equation (4) concerns integer 1-Lipschitz grid functions. Simplicial-prefix optimality at each size and the median-centred band inequality have their own statements on page 16.",
+          "source_statement": "ArXiv:2606.22614v2, section 4, Conjecture 4.6, page 16. In every positive rectangle with m ≥ n, the antidiagonal maximizes the level-crossing score over all abstract chains, with value D(m,n)."
+        },
+        "dependencies": "The mathematical correspondence uses the product grid order and adjacency, a least element of a nonempty set of natural numbers, connectedness, and the level-crossing identity given by Gupta. The fixed solution of equation (4) has a different domain.",
+        "domains": "Dimensions and counts are natural numbers, while levels and median centres are integers. The guards enforce m ≥ n ≥ 1, and the pointwise bound ensures that every count is an admissible ideal size.",
+        "evidence": {
+          "audit_sha256": "690499542aa02747be3107730e6638af24784bc0347f91786f6dec56838262c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29ef923174c6cd90953d155060608cb6943eccc0bf1894c2219de14a1928fdbb"
+        },
+        "nonvacuity": "Lexicographic prefixes give ideals of every allowed size. Every positive rectangle has the antidiagonal chain, and the candidate range of integer-centred costs contains the cost at K = 0.",
+        "preparer": "site-publication-bb7a1ba14e9a99e7490676c52281b69efdec18fe",
+        "reviewer": "site-review-XhPSGssZYmniQnK1nBYwq1MkWLenYUriuB5uEnnb4mg",
+        "source_sha256": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083",
+        "target_digest": "f22d6c31bf55fac3b7e64378cd13355e1985dfbfd54fbc5106cea2136f48eff9"
+      },
       "source": {
         "authors": [
           "Chakshu Gupta"
@@ -34,7 +58,7 @@
         "revision": "bb7a1ba14e9a99e7490676c52281b69efdec18fe",
         "sha256": "673e26b2c8c334fd9191ab9b5c80aaf9d01bd9241a963884274d7ee6a72b2083"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f22d6c31bf55fac3b7e64378cd13355e1985dfbfd54fbc5106cea2136f48eff9"
     }
   }
